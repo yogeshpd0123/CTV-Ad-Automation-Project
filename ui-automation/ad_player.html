@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CTV Ad Player - Demo</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    #video-wrapper { margin-bottom: 10px; }
+    #status-label { font-weight: bold; }
+    #log {
+      border: 1px solid #333;
+      padding: 10px;
+      height: 120px;
+      overflow-y: auto;
+      font-size: 13px;
+      background: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <h2>CTV Ad Player - Demo</h2>
+
+  <div id="video-wrapper">
+    <video id="ad-video" width="640" height="360" controls>
+      <!-- Sample online video (no need to download) -->
+      <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+  </div>
+
+  <button id="play-btn">Play Ad</button>
+  <button id="pause-btn">Pause Ad</button>
+  <p id="status-label">Status: Not Started</p>
+
+  <div id="log"></div>
+
+  <script>
+    const video = document.getElementById("ad-video");
+    const playBtn = document.getElementById("play-btn");
+    const pauseBtn = document.getElementById("pause-btn");
+    const logDiv = document.getElementById("log");
+    const statusLabel = document.getElementById("status-label");
+
+    function logEvent(text) {
+      const time = new Date().toLocaleTimeString();
+      logDiv.innerHTML += `[${time}] ${text}<br>`;
+      logDiv.scrollTop = logDiv.scrollHeight;
+    }
+
+    playBtn.onclick = () => video.play();
+    pauseBtn.onclick = () => video.pause();
+
+    video.addEventListener("play", () => {
+      statusLabel.textContent = "Status: Playing";
+      logEvent("Ad started playing");
+    });
+
+    video.addEventListener("pause", () => {
+      statusLabel.textContent = "Status: Paused";
+      logEvent("Ad paused");
+    });
+
+    video.addEventListener("ended", () => {
+      statusLabel.textContent = "Status: Completed";
+      logEvent("Ad completed");
+    });
+
+    video.addEventListener("loadedmetadata", () => {
+      logEvent("Ad duration loaded: " + video.duration.toFixed(2) + " seconds");
+    });
+  </script>
+</body>
+</html>
